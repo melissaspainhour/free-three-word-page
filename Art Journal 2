@@ -1,0 +1,96 @@
+import React, { useState } from "react";
+
+export default function RandomWordSpinner() {
+  const categories = {
+    Nature: [
+      "Storm", "Ocean", "Forest", "Moon", "Fire", "Bloom", "Roots", "Cloud",
+      "Rain", "Mountain", "River", "Sunset", "Thunder", "Snow", "Jungle", "Desert",
+      "Garden", "Stars", "Volcano", "Wind", "Ice", "Flower", "Tree", "Lightning"
+    ],
+    Objects: [
+      "Clock", "Key", "Mirror", "Ladder", "Mask", "Door", "Book", "Compass",
+      "Lantern", "Cage", "Feather", "Crown", "Map", "Camera", "Window", "Anchor",
+      "Hourglass", "Suitcase", "Bridge", "Candle", "Bottle", "Sword", "Balloon", "Frame"
+    ],
+    Concepts: [
+      "Chaos", "Dream", "Memory", "Shadow", "Freedom", "Journey", "Mystery", "Change",
+      "Hope", "Fear", "Growth", "Time", "Love", "Loss", "Adventure", "Silence",
+      "Magic", "Identity", "Transformation", "Balance", "Curiosity", "Strength", "Imagination", "Destiny"
+    ],
+  };
+
+  const spinWord = (words) => words[Math.floor(Math.random() * words.length)];
+
+  const [results, setResults] = useState({
+    Nature: "?",
+    Objects: "?",
+    Concepts: "?",
+  });
+
+  const [spinning, setSpinning] = useState(false);
+
+  const handleSpin = () => {
+    setSpinning(true);
+
+    let count = 0;
+    const interval = setInterval(() => {
+      setResults({
+        Nature: spinWord(categories.Nature),
+        Objects: spinWord(categories.Objects),
+        Concepts: spinWord(categories.Concepts),
+      });
+      count++;
+      if (count > 15) {
+        clearInterval(interval);
+        setSpinning(false);
+      }
+    }, 100);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-50 to-blue-100 flex flex-col items-center justify-center p-8">
+      <div className="max-w-5xl w-full text-center">
+        <h1 className="text-5xl font-bold mb-4 text-gray-800">🎨 Random Word Challenge Spinner</h1>
+        <p className="text-lg text-gray-600 mb-10">
+          Spin all three wheels to generate your unique art journal prompt!
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+          {Object.keys(categories).map((category) => (
+            <div
+              key={category}
+              className="bg-white rounded-3xl shadow-xl p-8 border-4 border-dashed border-gray-200"
+            >
+              <h2 className="text-2xl font-semibold mb-4 text-gray-700">{category}</h2>
+              <div
+                className={`text-4xl font-bold h-24 flex items-center justify-center rounded-2xl bg-gradient-to-r from-yellow-100 to-pink-100 ${
+                  spinning ? "animate-pulse" : ""
+                }`}
+              >
+                {results[category]}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={handleSpin}
+          disabled={spinning}
+          className="px-10 py-4 text-xl font-bold rounded-2xl bg-black text-white hover:scale-105 transition-transform shadow-lg disabled:opacity-50"
+        >
+          {spinning ? "Spinning..." : "SPIN YOUR WORDS"}
+        </button>
+
+        <div className="mt-12 bg-white rounded-3xl shadow-lg p-6">
+          <h3 className="text-2xl font-bold mb-3">Creative Prompt:</h3>
+          <p className="text-3xl font-semibold text-purple-700">
+            {results.Nature} + {results.Objects} + {results.Concepts}
+          </p>
+          <p className="mt-4 text-gray-600">
+            Use these three words as inspiration for a two-page acrylic art journal spread.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
